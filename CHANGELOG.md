@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.6.0 (2026-11-22)
+## 1.6.0 (unreleased)
 
-- Agents reach outside services through connectors from Wiro's connector catalog. The `wiro-agents` skill and the `agent` command use the Wiro MCP server's connector tools: `list_agent_connectors` shows what a connector does and how it connects (with values such as an API key, with a sign-in the user approves in their own browser, or with a Wiro project), `connect_agent_connector` connects one (all of its values in one call, or a sign-in link the user opens in their own browser within 10 minutes, then its status), `set_agent_connector_accounts` chooses the accounts it may act on, and `disconnect_agent_connector` disconnects it. They replace `connect_agent_oauth` and `disconnect_agent_oauth`, which the server no longer has. Chat channels stay on `set_agent_credentials`, and the agent's Wiro project on `bind_agent_project`.
+- Needs version 2.0.0 or later of the Wiro MCP server, the release with the connector tools below. The hosted server at https://mcp.wiro.ai/v1 serves it once it is released, and so does the local route's `npx -y @wiro-ai/wiro-mcp@latest`.
+- Agents reach outside services through connectors from Wiro's connector catalog. The `wiro-agents` skill and the `agent` command use the Wiro MCP server's connector tools: `list_agent_connectors` shows what a connector does and how it connects (with values such as an API key, with a sign-in the user approves in their own browser, or with a Wiro project), `connect_agent_connector` connects one (all of its values in one call, or a sign-in link the user opens in their own browser within 10 minutes, then its status), `set_agent_connector_accounts` chooses the accounts it may act on, and `disconnect_agent_connector` disconnects it. They replace `connect_agent_oauth` and `disconnect_agent_oauth`, which the server drops in 2.0.0. Chat channels, Twilio Voice and settings stay on `set_agent_credentials`, and the agent's Wiro project on `bind_agent_project`.
 - Claude Code commands call `list_agent_connectors` without a permission prompt, like the other reads.
-- The `wiro-agents` skill lists the connector endpoints of the REST API, and links the connector catalog at https://wiro.ai/connectors instead of the credentials docs.
+- The `wiro-agents` skill lists the connector endpoints of the REST API with what a sign-in started with a project API key needs (your own app's keys and its redirect URI, `mode` for a key way in, your own `redirecturl`), and links the Agent Connectors API page and the connector catalog at https://wiro.ai/connectors next to the credentials docs.
 
 ## 1.5.5 (2026-11-28)
 
