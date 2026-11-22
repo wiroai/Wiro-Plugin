@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (2026-11-22)
+
+- Agents reach outside services through connectors from Wiro's connector catalog. The `wiro-agents` skill and the `agent` command use the Wiro MCP server's connector tools: `list_agent_connectors` shows what a connector does and how it connects (with values such as an API key, with a sign-in the user approves in their own browser, or with a Wiro project), `connect_agent_connector` connects one (all of its values in one call, or a sign-in link the user opens in their own browser within 10 minutes, then its status), `set_agent_connector_accounts` chooses the accounts it may act on, and `disconnect_agent_connector` disconnects it. They replace `connect_agent_oauth` and `disconnect_agent_oauth`, which the server no longer has. Chat channels stay on `set_agent_credentials`, and the agent's Wiro project on `bind_agent_project`.
+- Claude Code commands call `list_agent_connectors` without a permission prompt, like the other reads.
+- The `wiro-agents` skill lists the connector endpoints of the REST API, and links the connector catalog at https://wiro.ai/connectors instead of the credentials docs.
+
 ## 1.5.5 (2026-11-28)
 
 - The `wiro-ai` skill lists Wiro's renamed price methods: `per-run`, `per-output-file`, `per-run-second`, `per-total-token`, `per-output-megapixel` (with `priceExtra` for each further tier and `priceInput` per input image tier), `per-input-audio-second`, the new `per-input-video-second`, `per-input-character`, `per-output-video-second`, `per-realtime-turn` and `reported-price`. On the two input-length methods, `maxSeconds` caps each input.
