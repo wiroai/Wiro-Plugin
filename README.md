@@ -107,7 +107,7 @@ The repository also has five agent skills:
 - `wiro-ai` in [`skills/wiro-ai/SKILL.md`](./skills/wiro-ai/SKILL.md) shows a coding agent how to use Wiro AI from code: find a model, check its price, run it, get the result, and call LLMs through the OpenAI-compatible endpoint.
 - `wiro-realtime-voice` in [`skills/wiro-realtime-voice/SKILL.md`](./skills/wiro-realtime-voice/SKILL.md) covers live voice conversation, streaming text-to-speech and streaming speech-to-text over the Wiro WebSocket.
 - `wiro-workflows` in [`skills/wiro-workflows/SKILL.md`](./skills/wiro-workflows/SKILL.md) designs, saves, runs, tests and repairs workflows, writes their graphs and drafts or edits them with the Workflow Agent.
-- `wiro-agents` in [`skills/wiro-agents/SKILL.md`](./skills/wiro-agents/SKILL.md) covers agents from template to daily use: plans and prices, deploying, connectors and chat channels, messages, scheduled tasks, plan changes and removal.
+- `wiro-agents` in [`skills/wiro-agents/SKILL.md`](./skills/wiro-agents/SKILL.md) covers agents from template to daily use: plans and prices, deploying, connectors, chat channels and other credentials, messages, scheduled tasks, plan changes and removal.
 - `wiro-media-assets` in [`skills/wiro-media-assets/SKILL.md`](./skills/wiro-media-assets/SKILL.md) makes images, social cards, icons, short videos, voice-overs and 3D models for a project, sizes them and puts them where the project's framework expects them.
 
 Claude Code, Gemini CLI, Cursor, Devin and Antigravity pick them up with the plugin, and the Kiro power and the Codex plugin carry them too. To add them to other agents that read skills, run:
