@@ -22,7 +22,7 @@ Your assistant can also search the Wiro AI docs, and built-in guides tell it the
 
 The plugin also comes with ready [slash commands](#slash-commands) for images, image edits, video, speech, music, transcripts, 3D, the model catalog, workflows, agents and tasks. Each one picks a fitting model from the catalog, tells you the price before it runs and can save the results into your project.
 
-The plugin is free. Model runs are billed to your Wiro wallet at the model's listed price, workflow runs for their model steps, and chats with Studio or the Workflow Agent after each reply. An agent plan your assistant starts is paid from the same wallet when it starts and then every 30 days until you cancel it. A plan you pay by card in the Wiro dashboard keeps renewing on that card, and you upgrade or top it up there. Deploying an agent, moving it to a higher plan or buying extra credits shows the price and asks before charging; turning skills on or off is free, and so is connecting a connector.
+The plugin is free. Model runs are billed to your Wiro wallet at the model's listed price, workflow runs for their model steps, and chats with Studio or the Workflow Agent after each reply. An agent plan is paid from the same wallet when it starts and then every 30 days until you cancel it, and it includes its price as AI usage each month; after that, the agent's AI usage is paid from the wallet. A plan you paid by card earlier stays on the card until its period ends, then renews from the wallet. Deploying an agent or moving it to a higher plan shows the price and asks before charging; turning skills on or off is free, and so is connecting a connector.
 
 ## Sign in
 
