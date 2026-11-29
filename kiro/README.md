@@ -22,7 +22,7 @@ There is no key to copy. The first time the server connects, Kiro opens the Wiro
 
 ## Pricing
 
-The power is free. Model runs are billed to your Wiro wallet at the model's listed price. Deploying an agent, moving it to a higher plan or buying extra credits shows the price and asks before charging; turning skills on or off is free.
+The power is free. Model runs are billed to your Wiro wallet at the model's listed price. An agent plan includes its price as AI usage each month, then the wallet pays for its AI usage. Deploying an agent or moving it to a higher plan shows the price and asks before charging; turning skills on or off is free, and so is connecting a connector.
 
 ## Support and privacy
 

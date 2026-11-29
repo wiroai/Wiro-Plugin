@@ -34,8 +34,8 @@ const READ_ONLY_TOOLS = new Set([
   'get_account', 'get_playbook', 'search_docs', 'search_models', 'get_model_schema', 'recommend_model',
   'explore', 'wait_for_task', 'get_task', 'list_tasks', 'get_task_price', 'list_workflows', 'get_workflow',
   'wait_for_workflow_run', 'list_workflow_runs', 'get_agent_message', 'get_agent_conversation',
-  'list_studio_results', 'list_agent_templates', 'get_agent_template', 'list_agent_skills', 'list_my_agents',
-  'get_my_agent', 'get_agent_activity', 'list_projects',
+  'list_studio_results', 'list_agent_templates', 'get_agent_template', 'list_agent_skills', 'list_agent_connectors',
+  'list_my_agents', 'get_my_agent', 'get_agent_activity', 'list_projects',
 ]);
 
 const TYPED_TEXT = 'the text the user typed after the command';
