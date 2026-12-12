@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 (2026-12-13)
+
+- The `wiro-realtime-voice` skill starts conversations on `openai/gpt-realtime-2-1-mini` and lists `openai/gpt-realtime-2-1` next to it. OpenAI ends `gpt-realtime-mini` and `gpt-realtime` on January 20, 2027, and names the 2.1 models as their replacements, so the Wiro models that send them, `openai/gpt-realtime-mini` and `openai/gpt-realtime`, stop working that day. The skill says so, and its run body example uses the 2.1 Mini model.
+
 ## 1.6.0 (2026-11-28)
 
 - Needs version 2.0.0 or later of the Wiro MCP server, the release with the connector tools below. The hosted server at https://mcp.wiro.ai/v1 serves it, and so does the local route's `npx -y @wiro-ai/wiro-mcp@latest`. Version 1.5.5 and earlier still name `connect_agent_oauth` and `disconnect_agent_oauth`, which that server no longer has.
