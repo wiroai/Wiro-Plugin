@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2 (2026-12-23)
+
+- The `wiro-ai` skill explains `priceInput` on a `per-output-file` price: each input image adds it to every output file. It gives the formula with an example and says which images count, so the cost named before a run includes them.
+
 ## 1.6.1 (2026-12-12)
 
 - The `wiro-realtime-voice` skill starts conversations on `openai/gpt-realtime-2-1-mini` and lists `openai/gpt-realtime-2-1` next to it. OpenAI ends `gpt-realtime-mini` and `gpt-realtime` on January 20, 2027, and names the 2.1 models as their replacements, so the Wiro models that send them, `openai/gpt-realtime-mini` and `openai/gpt-realtime`, stop working that day. The skill says so, and its run body example uses the 2.1 Mini model.
