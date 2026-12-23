@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.3 (2026-12-23)
+
+- The `wiro-ai` skill reports what a run really cost: `chargedcost`, read again while it is `null`. It used to name `totalcost`, the list price, which is higher on a model with a discount and is set on a failed run too.
+- The cost before a run takes the model's `discount` off, counts the default of each setting you leave out, explains `QUANTITY:n` entries, and counts at most 4 tiers for each input image on a `per-output-megapixel` price.
+
 ## 1.6.2 (2026-12-23)
 
 - The `wiro-ai` skill explains `priceInput` on a `per-output-file` price: each input image adds it to every output file. It gives the formula with an example and says which images count, so the cost named before a run includes them.
