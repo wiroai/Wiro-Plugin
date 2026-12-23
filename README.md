@@ -140,7 +140,7 @@ Type a command, then say what you want in plain words. Options are optional, and
 
 The media commands share their options: `--model owner/slug` picks the model, `--save` or `--save <path>` downloads the results into your project, and model settings such as `--ratio 16:9`, `--duration 5`, `--voice <name>` or `--count 3` go straight to the model. Without `--model`, the command picks a fitting model from the catalog and names one or two others with their prices.
 
-Before a paid run, every command tells you the model, the settings and the expected cost. It goes ahead when the run costs $1 or less, and asks first when it costs more, makes more than four files or is priced after the run. Searching the catalog, reading prices and checking tasks are free.
+Before a paid run, every command tells you the model, the settings and the expected cost, and waits for your yes. When a price is only known after the run, it says so. Searching the catalog, reading prices and checking tasks are free.
 
 How each assistant names them:
 
