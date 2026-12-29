@@ -99,6 +99,7 @@ curl -s -X POST "https://api.wiro.ai/v1/Task/Detail" \
 - Statuses run `task_queue`, `task_accept`, `task_preprocess_start`, `task_preprocess_end`, `task_assign`, `task_start`, `task_output` (repeats), `task_output_full`, `task_end`, `task_postprocess_start`, `task_postprocess_end`. `task_error` is not terminal, and `task_end` comes before the outputs are ready.
 - Failed runs also reach `task_postprocess_end`: `pexit: "0"` means success, anything else is a failure (and not billed).
 - Files are in `outputs[].url` (with `name` and `contenttype`). LLM text is in `debugoutput`, or ordered in `outputs[0].content.segments`. What the run cost is `chargedcost`, in USD: `null` for a second or two after the end (read the task again), `"0"` for a free, failed or cancelled run. `totalcost` is the list price, before the discount.
+- With a Data Retention rule, a run's content is deleted `keepseconds` after its end, so save the files before then. Once `erasetime` is set, `parameters` is `{}`, `debugoutput` is `""` and `outputs` is `[]`: that run did not fail and its cost stands, so never run it again on your own. Both are `null` when no rule covers the run.
 
 **WebSocket:** connect to `wss://socket.wiro.ai/v1`, send `{"type": "task_info", "tasktoken": "TASK_TOKEN"}` and read events until `task_postprocess_end`. Its `success` and `exitCode` (`0` = success) give the outcome, and `message` holds the outputs. Realtime voice, text-to-speech and speech-to-text models also work over this socket: see https://wiro.ai/docs/websocket.
 
@@ -177,9 +178,11 @@ Check `result` first, then `errors[].code`. Do not rely on the HTTP status alone
 | `99` | Bearer token missing, invalid or expired | Check the credentials |
 
 - How many tasks can run at once depends on the wallet balance: see https://wiro.ai/docs/concurrency-limits. A task counts from `task_queue` until `task_postprocess_end` or `task_cancel`, and tasks started on the website, by agents or by workflows count too.
-- Spend limits cap the whole wallet, a team member, an API key, a way in (the dashboard, the API, MCP, the LLM gateway, the browser extensions, agents) or one agent, per month or per day. A reached one refuses new work with code `93` even when the wallet has money. MCP: `get_account` lists the spend limits and says whether this connection can change them, and `get_controls` shows every limit with what it used, what running work holds, what is left and when it resets, and every Model Access rule. See https://wiro.ai/docs/spend-limits.
+- Spend limits cap the whole wallet, a team member, an API key, a way in (the dashboard, the API, MCP, the LLM gateway, the browser extensions, agents) or one agent, per month or per day. A reached one refuses new work with code `93` even when the wallet has money. MCP: `get_account` lists the spend limits and says whether this connection can change them, and `get_controls` shows every limit with what it used, what running work holds, what is left and when it resets, and every Model Access, Data Retention and PII Protection rule. See https://wiro.ai/docs/spend-limits.
 - Model Access rules allow or block single models and whole categories, such as Video Generation, for the same scopes. A blocked model is refused with code `92` before anything runs, even when the wallet has money, and the message names the rule. MCP `check_model_access` checks one model rule by rule. See https://wiro.ai/docs/model-access.
-- Only the account owner, a team admin or the organization owner can change a limit or a rule: in the dashboard, or with MCP `manage_spend_limit` and `manage_model_access`, which return a change summary first and save only after the user's clear yes. Change one only when the user asks for that change, never to get past a refusal on your own. A deployed agent can never change them.
+- Data Retention rules say how long Wiro keeps what a run was given and what it made: the prompt, the settings, the files, uploads used in the run included, and the answer. The run's line stays, with its cost. Every rule that covers a run counts, and the shortest time wins. A model's provider keeps its own copy by its own rules. See https://wiro.ai/docs/data-retention.
+- PII Protection rules make every text model run they cover hide personal data from the model, as `piiprotection` `"ai"` does. See https://wiro.ai/docs/pii-protection.
+- Only the account owner, a team admin or the organization owner can change a limit or a rule: in the dashboard, or with MCP `manage_spend_limit`, `manage_model_access`, `manage_data_retention` and `manage_pii_protection`, which return a change summary first and save only after the user's clear yes. Change one only when the user asks for that change, never to get past a refusal on your own. A deployed agent can never change them.
 - On HTTP 429, back off and retry. The LLM gateway sends `retry-after`.
 
 ## Links
@@ -193,6 +196,8 @@ Check `result` first, then `errors[].code`. Do not rely on the HTTP status alone
 - Errors: https://wiro.ai/docs/error-reference
 - Spend limits: https://wiro.ai/docs/spend-limits
 - Model Access: https://wiro.ai/docs/model-access
+- Data Retention: https://wiro.ai/docs/data-retention
+- PII Protection: https://wiro.ai/docs/pii-protection
 - LLM gateway: https://wiro.ai/docs/completions-api
 - MCP server: https://wiro.ai/docs/wiro-mcp-server
 - Models catalog: https://wiro.ai/models
