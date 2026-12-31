@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.5 (2026-12-30)
+
+- Wiro's Data Storage: the `wiro-ai` skill knows that a rule can store files in Istanbul instead of on Wiro CDN and send a copy to a storage of the user's own, and that a file's `url` then begins with `https://api.wiro.ai/`. Storages are connected in the dashboard only, so no key of one is ever asked for.
+- No Data Storage rule is changed to finish a job, as no other rule under Controls is. When the user asks for a change, Wiro MCP server 2.16.0 has `manage_data_storage`, which shows a change summary first.
+
 ## 1.6.4 (2026-12-29)
 
 - Wiro's Data Retention: every command and skill know that a rule can delete what a run was given and made, a set time after the run ends. Such a run says so (`erasetime`): it did not fail, its cost stands, and it is never run again without the user's word. The `wiro-ai` skill names `keepseconds`, so files are saved in time, and `wiro-workflows` knows that such a workflow run cannot be resumed.
